@@ -30,7 +30,7 @@ window.OF = (function () {
       comecandoHora: '21:00',
       placar: { a: 'JOGADOR 1', b: 'JOGADOR 2', pa: 0, pb: 0, titulo: 'X1 DO CHAT', vencedor: '' },
       meta: { texto: 'PRESENTE PRA PATROA', atual: 0, alvo: 50, prefixo: 'R$' },
-      canal: { itens: ['@ttkmadeiras', 'youtube.com/@raphaelmadeiras', 'twitch.tv/professormadeiras', 'discord: Madeireiros'] }
+      canal: { itens: ['@professormadeiras', 'youtube.com/@raphaelmadeiras', 'twitch.tv/professormadeiras', 'discord: Madeireiros'] }
     },
     v: 0
   };

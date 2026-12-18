@@ -19,7 +19,7 @@ DTSTART;TZID=America/Sao_Paulo:20261219T210000
 DTEND;TZID=America/Sao_Paulo:20261220T000000
 RRULE:FREQ=DAILY
 SUMMARY:Live do Rapha Madeiras
-DESCRIPTION:Fortnite\, X1 com a galera e muita resenha. TikTok: https://www.tiktok.com/@ttkmadeiras · YouTube: https://www.youtube.com/@raphaelmadeiras · Twitch: https://twitch.tv/professormadeiras
+DESCRIPTION:Fortnite\, X1 com a galera e muita resenha. TikTok: https://www.tiktok.com/@professormadeiras · YouTube: https://www.youtube.com/@raphaelmadeiras · Twitch: https://twitch.tv/professormadeiras
 URL:https://rapha-madeiras.vercel.app
 BEGIN:VALARM
 TRIGGER:-PT15M
