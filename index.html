@@ -32,7 +32,7 @@ a{color:#EE8A2A}a:hover{color:#E0A83C}
 .num{counter-reset:n var(--n);animation:conta 1.6s ease-out both;animation-timeline:view();animation-range:entry 10% cover 40%}.num::after{content:counter(n)}@keyframes conta{from{--n:0}}
 .pal{animation:pal linear both;animation-timeline:view();animation-range:cover 25% cover 45%}@keyframes pal{from{opacity:.16}}
 .btn{transition:translate .2s,box-shadow .2s}.btn:hover{translate:0 -3px;box-shadow:0 10px 30px rgba(238,138,42,.35)}
-.clip{transition:translate .3s,border-color .3s,box-shadow .3s}.clip:hover{translate:0 -8px;border-color:#EE8A2A;box-shadow:0 18px 40px rgba(238,138,42,.22)}
+.clip{transition:translate .3s,border-color .3s,box-shadow .3s}.clip:hover img{scale:1.06}.clip:hover{translate:0 -8px;border-color:#EE8A2A;box-shadow:0 18px 40px rgba(238,138,42,.22)}
 html{scrollbar-color:#EE8A2A #0B1712}::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-track{background:#0B1712}::-webkit-scrollbar-thumb{background:#EE8A2A;border-radius:99px;border:2px solid #0B1712}
 .semBarra{scrollbar-width:none}.semBarra::-webkit-scrollbar{display:none}.seta-btn{transition:background .2s,color .2s}.seta-btn:hover{background:#EE8A2A;color:#1B120A}
 .plat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}@container (max-width: 960px){.plat{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -256,39 +256,51 @@ html{scrollbar-color:#EE8A2A #0B1712}::-webkit-scrollbar{width:10px;height:10px}
     <div style="display: flex; gap: 20px; padding: 24px max(24px, calc((100cqi - 1240px) / 2 + 24px)); width: max-content">
       
         <a class="clip" href="https://vt.tiktok.com/ZSGXFwNrm/" aria-label="Clipe 1: assistir no TikTok" style="scroll-snap-align: start; position: relative; width: 240px; aspect-ratio: 9 / 16; border-radius: 26px; border: 2px solid rgba(255,255,255,.12); background: #13261c; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; padding: 22px; box-sizing: border-box; text-decoration: none; color: #F5EBDD">
-          <span class="contorno" style="font-family: Anton, sans-serif; font-size: 88px; line-height: 1">01</span>
-          <span style="align-self: center; width: 72px; height: 72px; border-radius: 50%; background: #EE8A2A; color: #1B120A; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 10px rgba(238,138,42,.18)"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
-          <span style="font-weight: 800; font-size: 15px">Assistir no TikTok →</span>
+          <img src="img/clipes/clipe-1.webp" alt="" loading="lazy" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; transition: scale .5s">
+          <span aria-hidden="true" style="position: absolute; inset: 0; z-index: 0; background: linear-gradient(180deg, rgba(11,23,18,.55) 0%, rgba(11,23,18,.1) 35%, rgba(11,23,18,.25) 60%, rgba(11,23,18,.92) 100%)"></span>
+          <span class="contorno" style="position: relative; font-family: Anton, sans-serif; font-size: 88px; line-height: 1">01</span>
+          <span style="align-self: center; width: 72px; height: 72px; border-radius: 50%; background: #EE8A2A; color: #1B120A; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 10px rgba(238,138,42,.18); position: relative"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+          <span style="position: relative; font-weight: 800; font-size: 15px; text-shadow: 0 1px 8px rgba(0,0,0,.6)">Assistir no TikTok →</span>
         </a>
       
         <a class="clip" href="https://vt.tiktok.com/ZSGXY5HKv/" aria-label="Clipe 2: assistir no TikTok" style="scroll-snap-align: start; position: relative; width: 240px; aspect-ratio: 9 / 16; border-radius: 26px; border: 2px solid rgba(255,255,255,.12); background: #13261c; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; padding: 22px; box-sizing: border-box; text-decoration: none; color: #F5EBDD">
-          <span class="contorno" style="font-family: Anton, sans-serif; font-size: 88px; line-height: 1">02</span>
-          <span style="align-self: center; width: 72px; height: 72px; border-radius: 50%; background: #EE8A2A; color: #1B120A; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 10px rgba(238,138,42,.18)"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
-          <span style="font-weight: 800; font-size: 15px">Assistir no TikTok →</span>
+          <img src="img/clipes/clipe-2.webp" alt="" loading="lazy" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; transition: scale .5s">
+          <span aria-hidden="true" style="position: absolute; inset: 0; z-index: 0; background: linear-gradient(180deg, rgba(11,23,18,.55) 0%, rgba(11,23,18,.1) 35%, rgba(11,23,18,.25) 60%, rgba(11,23,18,.92) 100%)"></span>
+          <span class="contorno" style="position: relative; font-family: Anton, sans-serif; font-size: 88px; line-height: 1">02</span>
+          <span style="align-self: center; width: 72px; height: 72px; border-radius: 50%; background: #EE8A2A; color: #1B120A; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 10px rgba(238,138,42,.18); position: relative"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+          <span style="position: relative; font-weight: 800; font-size: 15px; text-shadow: 0 1px 8px rgba(0,0,0,.6)">Assistir no TikTok →</span>
         </a>
       
         <a class="clip" href="https://vt.tiktok.com/ZSGX2BWrP/" aria-label="Clipe 3: assistir no TikTok" style="scroll-snap-align: start; position: relative; width: 240px; aspect-ratio: 9 / 16; border-radius: 26px; border: 2px solid rgba(255,255,255,.12); background: #13261c; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; padding: 22px; box-sizing: border-box; text-decoration: none; color: #F5EBDD">
-          <span class="contorno" style="font-family: Anton, sans-serif; font-size: 88px; line-height: 1">03</span>
-          <span style="align-self: center; width: 72px; height: 72px; border-radius: 50%; background: #EE8A2A; color: #1B120A; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 10px rgba(238,138,42,.18)"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
-          <span style="font-weight: 800; font-size: 15px">Assistir no TikTok →</span>
+          <img src="img/clipes/clipe-3.webp" alt="" loading="lazy" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; transition: scale .5s">
+          <span aria-hidden="true" style="position: absolute; inset: 0; z-index: 0; background: linear-gradient(180deg, rgba(11,23,18,.55) 0%, rgba(11,23,18,.1) 35%, rgba(11,23,18,.25) 60%, rgba(11,23,18,.92) 100%)"></span>
+          <span class="contorno" style="position: relative; font-family: Anton, sans-serif; font-size: 88px; line-height: 1">03</span>
+          <span style="align-self: center; width: 72px; height: 72px; border-radius: 50%; background: #EE8A2A; color: #1B120A; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 10px rgba(238,138,42,.18); position: relative"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+          <span style="position: relative; font-weight: 800; font-size: 15px; text-shadow: 0 1px 8px rgba(0,0,0,.6)">Assistir no TikTok →</span>
         </a>
       
         <a class="clip" href="https://vt.tiktok.com/ZSGX2Ph6s/" aria-label="Clipe 4: assistir no TikTok" style="scroll-snap-align: start; position: relative; width: 240px; aspect-ratio: 9 / 16; border-radius: 26px; border: 2px solid rgba(255,255,255,.12); background: #13261c; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; padding: 22px; box-sizing: border-box; text-decoration: none; color: #F5EBDD">
-          <span class="contorno" style="font-family: Anton, sans-serif; font-size: 88px; line-height: 1">04</span>
-          <span style="align-self: center; width: 72px; height: 72px; border-radius: 50%; background: #EE8A2A; color: #1B120A; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 10px rgba(238,138,42,.18)"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
-          <span style="font-weight: 800; font-size: 15px">Assistir no TikTok →</span>
+          <img src="img/clipes/clipe-4.webp" alt="" loading="lazy" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; transition: scale .5s">
+          <span aria-hidden="true" style="position: absolute; inset: 0; z-index: 0; background: linear-gradient(180deg, rgba(11,23,18,.55) 0%, rgba(11,23,18,.1) 35%, rgba(11,23,18,.25) 60%, rgba(11,23,18,.92) 100%)"></span>
+          <span class="contorno" style="position: relative; font-family: Anton, sans-serif; font-size: 88px; line-height: 1">04</span>
+          <span style="align-self: center; width: 72px; height: 72px; border-radius: 50%; background: #EE8A2A; color: #1B120A; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 10px rgba(238,138,42,.18); position: relative"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+          <span style="position: relative; font-weight: 800; font-size: 15px; text-shadow: 0 1px 8px rgba(0,0,0,.6)">Assistir no TikTok →</span>
         </a>
       
         <a class="clip" href="https://vt.tiktok.com/ZSGX2rwMt/" aria-label="Clipe 5: assistir no TikTok" style="scroll-snap-align: start; position: relative; width: 240px; aspect-ratio: 9 / 16; border-radius: 26px; border: 2px solid rgba(255,255,255,.12); background: #13261c; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; padding: 22px; box-sizing: border-box; text-decoration: none; color: #F5EBDD">
-          <span class="contorno" style="font-family: Anton, sans-serif; font-size: 88px; line-height: 1">05</span>
-          <span style="align-self: center; width: 72px; height: 72px; border-radius: 50%; background: #EE8A2A; color: #1B120A; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 10px rgba(238,138,42,.18)"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
-          <span style="font-weight: 800; font-size: 15px">Assistir no TikTok →</span>
+          <img src="img/clipes/clipe-5.webp" alt="" loading="lazy" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; transition: scale .5s">
+          <span aria-hidden="true" style="position: absolute; inset: 0; z-index: 0; background: linear-gradient(180deg, rgba(11,23,18,.55) 0%, rgba(11,23,18,.1) 35%, rgba(11,23,18,.25) 60%, rgba(11,23,18,.92) 100%)"></span>
+          <span class="contorno" style="position: relative; font-family: Anton, sans-serif; font-size: 88px; line-height: 1">05</span>
+          <span style="align-self: center; width: 72px; height: 72px; border-radius: 50%; background: #EE8A2A; color: #1B120A; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 10px rgba(238,138,42,.18); position: relative"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+          <span style="position: relative; font-weight: 800; font-size: 15px; text-shadow: 0 1px 8px rgba(0,0,0,.6)">Assistir no TikTok →</span>
         </a>
       
         <a class="clip" href="https://vt.tiktok.com/ZSGX2DSb3/" aria-label="Clipe 6: assistir no TikTok" style="scroll-snap-align: start; position: relative; width: 240px; aspect-ratio: 9 / 16; border-radius: 26px; border: 2px solid rgba(255,255,255,.12); background: #13261c; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; padding: 22px; box-sizing: border-box; text-decoration: none; color: #F5EBDD">
-          <span class="contorno" style="font-family: Anton, sans-serif; font-size: 88px; line-height: 1">06</span>
-          <span style="align-self: center; width: 72px; height: 72px; border-radius: 50%; background: #EE8A2A; color: #1B120A; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 10px rgba(238,138,42,.18)"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
-          <span style="font-weight: 800; font-size: 15px">Assistir no TikTok →</span>
+          <img src="img/clipes/clipe-6.webp" alt="" loading="lazy" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; transition: scale .5s">
+          <span aria-hidden="true" style="position: absolute; inset: 0; z-index: 0; background: linear-gradient(180deg, rgba(11,23,18,.55) 0%, rgba(11,23,18,.1) 35%, rgba(11,23,18,.25) 60%, rgba(11,23,18,.92) 100%)"></span>
+          <span class="contorno" style="position: relative; font-family: Anton, sans-serif; font-size: 88px; line-height: 1">06</span>
+          <span style="align-self: center; width: 72px; height: 72px; border-radius: 50%; background: #EE8A2A; color: #1B120A; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 10px rgba(238,138,42,.18); position: relative"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+          <span style="position: relative; font-weight: 800; font-size: 15px; text-shadow: 0 1px 8px rgba(0,0,0,.6)">Assistir no TikTok →</span>
         </a>
       
     </div>
