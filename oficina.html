@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0B1712">
+<title>Oficina · Rapha Madeiras</title>
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0B1712;--card:#10201a;--linha:rgba(255,255,255,.1);--ink:#F5EBDD;--mute:#B9B29C;--lar:#EE8A2A;--mos:#E0A83C;--verm:#B7372B;--esc:#1B120A;--verde:#2E5B3F}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scrollbar-color:#EE8A2A #0B1712}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Nunito,system-ui,sans-serif;font-size:16px}
+a{color:var(--lar)}
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;padding:12px 16px;background:rgba(11,23,18,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--linha)}
+.top img{width:42px;height:42px}
+.top b{font:400 24px Anton;letter-spacing:1px}
+.top .tag{font:900 11px Nunito;letter-spacing:2px;padding:4px 10px;border-radius:99px;background:var(--mos);color:var(--esc)}
+.top .eu{margin-left:auto;display:flex;align-items:center;gap:10px;font-weight:800;font-size:14px;color:var(--mute)}
+main{max-width:1100px;margin:0 auto;padding:20px 16px 80px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px;align-items:start}
+.card{background:var(--card);border:1px solid var(--linha);border-radius:22px;padding:20px;display:flex;flex-direction:column;gap:14px}
+.card h2{margin:0;font:400 26px Anton;letter-spacing:.5px;display:flex;align-items:center;gap:10px}
+.card h2 small{margin-left:auto;font:800 12px Nunito;letter-spacing:1px;color:var(--mute)}
+.card p.dica{margin:-6px 0 0;color:var(--mute);font-size:14px}
+label{display:flex;flex-direction:column;gap:6px;font-weight:800;font-size:13px;color:var(--mute);letter-spacing:.5px}
+input,textarea{font:700 17px Nunito;color:var(--ink);background:#0b1712;border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:12px 14px;width:100%}
+input:focus,textarea:focus{outline:2px solid var(--lar);outline-offset:1px}
+textarea{min-height:120px;resize:vertical}
+.lin{display:flex;gap:10px;flex-wrap:wrap}
+.lin > *{flex:1 1 120px}
+button{font:900 15px Nunito;color:var(--ink);background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:12px 14px;min-height:48px;cursor:pointer}
+button:hover{border-color:var(--lar)}
+button.pri{background:var(--lar);color:var(--esc);border-color:var(--lar)}
+button.perigo{color:#ffb4a8}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg button[aria-pressed="true"]{background:var(--lar);color:var(--esc);border-color:var(--lar)}
+.lado{display:flex;flex-direction:column;gap:10px;padding:14px;border-radius:18px;background:#0b1712;border:1px solid var(--linha)}
+.pts{display:grid;grid-template-columns:64px 1fr 64px;align-items:center;gap:8px}
+.pts span{font:400 64px/1 Anton;text-align:center;font-variant-numeric:tabular-nums}
+.pts button{font:400 34px/1 Anton;min-height:64px;padding:0}
+.pts button.mais{background:var(--lar);color:var(--esc);border-color:var(--lar)}
+.dois{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+.sw{display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--linha);font-weight:800}
+.sw:first-of-type{border-top:0}
+.sw input{appearance:none;width:52px;height:30px;border-radius:99px;background:#2a3b31;border:0;padding:0;position:relative;cursor:pointer;flex:none}
+.sw input::after{content:'';position:absolute;left:4px;top:4px;width:22px;height:22px;border-radius:50%;background:#F5EBDD;transition:left .2s}
+.sw input:checked{background:var(--lar)}
+.sw input:checked::after{left:26px}
+.lk{display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center;padding:10px 0;border-top:1px solid var(--linha)}
+.lk:first-of-type{border-top:0}
+.lk b{display:block;font-weight:900}
+.lk small{color:var(--mute);font-weight:700}
+.lk button,.lk a{min-height:40px;padding:8px 12px;font-size:13px}
+.lk a{display:inline-flex;align-items:center;border:1px solid rgba(255,255,255,.18);border-radius:14px;color:var(--ink);text-decoration:none;font-weight:900}
+.barra{height:14px;border-radius:99px;background:#22352a;overflow:hidden}
+.barra i{display:block;height:100%;background:var(--lar);border-radius:99px;transition:width .4s}
+.gate{min-height:80vh;display:grid;place-items:center;text-align:center;padding:24px}
+.gate div{display:flex;flex-direction:column;align-items:center;gap:16px;max-width:420px}
+.gate img{width:160px}
+.gate h1{margin:0;font:400 48px Anton}
+.toast{position:fixed;left:50%;bottom:20px;translate:-50% 0;background:var(--lar);color:var(--esc);font-weight:900;padding:12px 18px;border-radius:99px;box-shadow:0 10px 30px rgba(0,0,0,.4);z-index:9}
+</style>
+</head>
+<body>
+<header class="top">
+  <img src="img/logo.webp" alt="">
+  <b>OFICINA</b><span class="tag" id="tagModo" hidden>DEMONSTRAÇÃO</span>
+  <div class="eu" id="eu"></div>
+</header>
+
+<section class="gate" id="gate" hidden>
+  <div>
+    <img src="img/logo.webp" alt="">
+    <h1>OFICINA</h1>
+    <p id="gateTxt">Entre com a conta Google autorizada para controlar os overlays.</p>
+    <button class="pri" id="btEntrar" type="button">Entrar com Google</button>
+  </div>
+</section>
+
+<main id="app" hidden>
+  <section class="card" aria-labelledby="hTela">
+    <h2 id="hTela">TELA DA LIVE</h2>
+    <p class="dica">Cobre a cena toda. Use "Jogo" para voltar ao normal.</p>
+    <div class="seg" id="segTela">
+      <button type="button" data-tela="">Jogo</button>
+      <button type="button" data-tela="comecando">Começando em breve</button>
+      <button type="button" data-tela="volto">Volto já</button>
+      <button type="button" data-tela="encerrando">Encerrando</button>
+    </div>
+    <label>Horário do "começando em breve"<input type="time" id="hora"></label>
+  </section>
+
+  <section class="card" aria-labelledby="hPlacar">
+    <h2 id="hPlacar">PLACAR X1</h2>
+    <label>Título<input id="pTitulo" maxlength="24" placeholder="X1 DO CHAT"></label>
+    <div class="dois">
+      <div class="lado">
+        <label>Lado esquerdo<input id="pA" maxlength="22" placeholder="Nome"></label>
+        <div class="pts"><button type="button" data-pt="pa" data-d="-1" aria-label="Tirar ponto do lado esquerdo">−</button><span id="vPa">0</span><button class="mais" type="button" data-pt="pa" data-d="1" aria-label="Ponto para o lado esquerdo">+</button></div>
+        <button type="button" data-venc="a">Venceu ←</button>
+      </div>
+      <div class="lado">
+        <label>Lado direito<input id="pB" maxlength="22" placeholder="Nome"></label>
+        <div class="pts"><button type="button" data-pt="pb" data-d="-1" aria-label="Tirar ponto do lado direito">−</button><span id="vPb">0</span><button class="mais" type="button" data-pt="pb" data-d="1" aria-label="Ponto para o lado direito">+</button></div>
+        <button type="button" data-venc="b">Venceu →</button>
+      </div>
+    </div>
+    <div class="lin">
+      <button type="button" id="btZerar">Zerar pontos</button>
+      <button type="button" id="btTrocar">Trocar lados</button>
+      <button type="button" id="btLimparV">Tirar vencedor</button>
+      <button type="button" id="btNovo" class="perigo">Nova disputa</button>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="hMeta">
+    <h2 id="hMeta">META</h2>
+    <label>Texto<input id="mTexto" maxlength="40"></label>
+    <div class="lin">
+      <label>Valor atual<input id="mAtual" type="number" step="0.01" min="0" inputmode="decimal"></label>
+      <label>Meta<input id="mAlvo" type="number" step="0.01" min="0" inputmode="decimal"></label>
+      <label style="flex:0 1 90px">Prefixo<input id="mPre" maxlength="4"></label>
+    </div>
+    <div class="barra"><i id="mBar"></i></div>
+    <div class="lin">
+      <button type="button" data-soma="1">+1</button><button type="button" data-soma="5">+5</button><button type="button" data-soma="10">+10</button><button type="button" id="btMetaZero">Zerar</button>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="hCanal">
+    <h2 id="hCanal">@ DO CANAL</h2>
+    <p class="dica">Um por linha. Eles se revezam a cada 6 segundos.</p>
+    <textarea id="cItens"></textarea>
+  </section>
+
+  <section class="card" aria-labelledby="hCenas">
+    <h2 id="hCenas">PEÇAS NAS CENAS</h2>
+    <div id="sws"></div>
+    <div class="lin">
+      <button type="button" onclick="location.href='overlay.html#editar-vertical'">Editar vertical</button>
+      <button type="button" onclick="location.href='overlay.html#editar-horizontal'">Editar horizontal</button>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="hLinks">
+    <h2 id="hLinks">LINKS PARA A LIVE <small>FONTE DE NAVEGADOR</small></h2>
+    <div id="links"></div>
+  </section>
+</main>
+<div class="toast" id="toast" hidden></div>
+
+<script src="oficina-config.js"></script>
+<script src="oficina-core.js"></script>
+<script>
+(function(){
+  var api = OF.api, D = null, $ = function(id){ return document.getElementById(id); };
+  function toast(t){ var e = $('toast'); e.textContent = t; e.hidden = false; clearTimeout(e._t); e._t = setTimeout(function(){ e.hidden = true; }, 1600); }
+  function salvar(patch){ return api.salvar(patch).then(function(d){ D = d; render(); }).catch(function(e){ toast('Não salvou: ' + (e.message || e)); }); }
+  var tempo = {};
+  function depois(chave, fn){ clearTimeout(tempo[chave]); tempo[chave] = setTimeout(fn, 450); }
+  function setVal(id, v){ var e = $(id); if (document.activeElement !== e) e.value = v == null ? '' : v; }
+
+  function render(){
+    if (!D) return; var e = D.estado;
+    document.querySelectorAll('#segTela button').forEach(function(b){ b.setAttribute('aria-pressed', String((b.dataset.tela || '') === (e.tela || ''))); });
+    setVal('hora', e.comecandoHora);
+    setVal('pTitulo', e.placar.titulo); setVal('pA', e.placar.a); setVal('pB', e.placar.b);
+    $('vPa').textContent = e.placar.pa || 0; $('vPb').textContent = e.placar.pb || 0;
+    setVal('mTexto', e.meta.texto); setVal('mAtual', e.meta.atual); setVal('mAlvo', e.meta.alvo); setVal('mPre', e.meta.prefixo);
+    var pct = +e.meta.alvo ? Math.min(100, (+e.meta.atual / +e.meta.alvo) * 100) : 0; $('mBar').style.width = pct + '%';
+    setVal('cItens', (e.canal.itens || []).join('\n'));
+    var html = '';
+    ['vertical', 'horizontal'].forEach(function(pal){
+      Object.keys(OF.PECAS).forEach(function(k){
+        var on = !!(D.cenas[pal][k] || {}).on;
+        html += '<label class="sw"><span>' + OF.PECAS[k].nome + ' · ' + (pal === 'vertical' ? 'TikTok' : 'YouTube/Twitch') + '</span><input type="checkbox" data-pal="' + pal + '" data-k="' + k + '"' + (on ? ' checked' : '') + '></label>';
+      });
+    });
+    $('sws').innerHTML = html;
+  }
+
+  // tela
+  $('segTela').addEventListener('click', function(ev){ var b = ev.target.closest('button'); if (b) salvar({ estado: { tela: b.dataset.tela || '' } }); });
+  $('hora').addEventListener('change', function(){ salvar({ estado: { comecandoHora: this.value || '21:00' } }); });
+  // placar
+  [['pTitulo', 'titulo'], ['pA', 'a'], ['pB', 'b']].forEach(function(x){
+    $(x[0]).addEventListener('input', function(){ var v = this.value; depois(x[0], function(){ var p = {}; p[x[1]] = v.toUpperCase(); salvar({ estado: { placar: p } }); }); });
+  });
+  document.querySelectorAll('[data-pt]').forEach(function(b){ b.addEventListener('click', function(){
+    var k = b.dataset.pt, v = Math.max(0, (+D.estado.placar[k] || 0) + (+b.dataset.d)); var p = {}; p[k] = v; salvar({ estado: { placar: p } });
+  }); });
+  document.querySelectorAll('[data-venc]').forEach(function(b){ b.addEventListener('click', function(){
+    var nome = b.dataset.venc === 'a' ? D.estado.placar.a : D.estado.placar.b; salvar({ estado: { placar: { vencedor: nome || 'VENCEDOR' } } });
+  }); });
+  $('btZerar').onclick = function(){ salvar({ estado: { placar: { pa: 0, pb: 0, vencedor: '' } } }); };
+  $('btTrocar').onclick = function(){ var p = D.estado.placar; salvar({ estado: { placar: { a: p.b, b: p.a, pa: p.pb, pb: p.pa } } }); };
+  $('btLimparV').onclick = function(){ salvar({ estado: { placar: { vencedor: '' } } }); };
+  $('btNovo').onclick = function(){ if (confirm('Começar uma nova disputa? Os nomes e os pontos voltam ao padrão.')) salvar({ estado: { placar: { a: 'JOGADOR 1', b: 'JOGADOR 2', pa: 0, pb: 0, vencedor: '' } } }); };
+  // meta
+  [['mTexto', 'texto', String], ['mAtual', 'atual', Number], ['mAlvo', 'alvo', Number], ['mPre', 'prefixo', String]].forEach(function(x){
+    $(x[0]).addEventListener('input', function(){ var v = this.value; depois(x[0], function(){ var m = {}; m[x[1]] = x[2] === Number ? (+v || 0) : v.toUpperCase(); salvar({ estado: { meta: m } }); }); });
+  });
+  document.querySelectorAll('[data-soma]').forEach(function(b){ b.addEventListener('click', function(){ salvar({ estado: { meta: { atual: +((+D.estado.meta.atual || 0) + (+b.dataset.soma)).toFixed(2) } } }); }); });
+  $('btMetaZero').onclick = function(){ salvar({ estado: { meta: { atual: 0 } } }); };
+  // canal
+  $('cItens').addEventListener('input', function(){ var v = this.value; depois('c', function(){ salvar({ estado: { canal: { itens: v.split('\n').map(function(s){ return s.trim(); }).filter(Boolean) } } }); }); });
+  // peças nas cenas
+  $('sws').addEventListener('change', function(ev){ var i = ev.target; if (!i.dataset.k) return; var p = { cenas: {} }; p.cenas[i.dataset.pal] = {}; p.cenas[i.dataset.pal][i.dataset.k] = { on: i.checked }; salvar(p); });
+
+  // links
+  var base = new URL('overlay.html', location.href).href;
+  var LINKS = [
+    ['cena-vertical', 'Cena vertical (TikTok)', '1080 × 1920'],
+    ['cena-horizontal', 'Cena horizontal (YouTube e Twitch)', '1920 × 1080'],
+    ['peca-placar', 'Só o placar X1', OF.PECAS.placar.w + ' × ' + OF.PECAS.placar.h],
+    ['peca-meta', 'Só a meta', OF.PECAS.meta.w + ' × ' + OF.PECAS.meta.h],
+    ['peca-canal', 'Só o @ do canal', OF.PECAS.canal.w + ' × ' + OF.PECAS.canal.h]
+  ];
+  $('links').innerHTML = LINKS.map(function(l){
+    return '<div class="lk"><div><b>' + l[1] + '</b><small>' + l[2] + '</small></div><a href="overlay.html#' + l[0] + '-exemplo">Exemplo</a><button type="button" data-cp="' + l[0] + '">Copiar</button></div>';
+  }).join('');
+  $('links').addEventListener('click', function(ev){
+    var b = ev.target.closest('[data-cp]'); if (!b) return; var url = base + '#' + b.dataset.cp;
+    (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(function(){ toast('Link copiado'); }, function(){ prompt('Copie o link:', url); });
+  });
+
+  // sessão
+  function iniciar(){
+    api.sessao().then(function(s){
+      if (s && s.demo) $('tagModo').hidden = false;
+      if (!s) { $('gate').hidden = false; return; }
+      if (!s.admin) { $('gate').hidden = false; $('gateTxt').textContent = 'A conta ' + (s.email || '') + ' não tem acesso à Oficina.'; $('btEntrar').textContent = 'Sair e trocar de conta'; $('btEntrar').onclick = function(){ api.sair().then(function(){ location.reload(); }); }; return; }
+      if (!s.demo) $('eu').innerHTML = '<span>' + (s.email || '') + '</span><button type="button" id="btSair">Sair</button>';
+      var bs = $('btSair'); if (bs) bs.onclick = function(){ api.sair().then(function(){ location.reload(); }); };
+      $('app').hidden = false;
+      api.carregar().then(function(d){ D = d; render(); });
+      api.ouvir(function(d){ D = d; render(); });
+    }).catch(function(){ $('gate').hidden = false; });
+  }
+  $('btEntrar').onclick = function(){ api.entrar(); };
+  iniciar();
+})();
+</script>
+</body>
+</html>
