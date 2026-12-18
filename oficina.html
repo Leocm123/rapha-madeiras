@@ -36,16 +36,21 @@ a{color:var(--lar)}
 .cab h1 span{display:block}
 .cab p{margin:0;max-width:420px;color:var(--mute);font-size:17px;line-height:1.55}
 /* grade */
-main{max-width:1240px;margin:0 auto;padding:24px 20px 96px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:20px;align-items:start}
+main{max-width:1240px;margin:0 auto;padding:24px 20px 96px;display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+.lateral{display:flex;flex-direction:column;gap:20px}
+.lateral > .card:last-child{flex:1}
+@media (min-width:980px){
+  main{grid-template-columns:minmax(0,7fr) minmax(0,5fr);grid-template-areas:"tela tela" "placar lateral" "cenas links"}
+  #cTela{grid-area:tela}#cPlacar{grid-area:placar}.lateral{grid-area:lateral}#cCenas{grid-area:cenas}#cLinks{grid-area:links}
+}
 .card{background:rgba(255,255,255,.03);border:1px solid var(--linha);border-radius:28px;padding:24px;display:flex;flex-direction:column;gap:16px}
-.card.larga{grid-column:1/-1}
 .rot{font:900 13px Nunito;letter-spacing:3px;color:var(--lar)}
 .card h2{margin:-8px 0 0;font:400 40px/.95 Anton}
 .card p.dica{margin:-4px 0 0;color:var(--mute);font-size:15px;line-height:1.5}
 label{display:flex;flex-direction:column;gap:8px;font-weight:900;font-size:12px;letter-spacing:1.5px;color:var(--mute);text-transform:uppercase}
 input,textarea{font:800 17px Nunito;color:var(--ink);background:#0d1c15;border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:13px 16px;width:100%;text-transform:none;letter-spacing:0}
 input:focus,textarea:focus{outline:2px solid var(--lar);outline-offset:2px;border-color:transparent}
-textarea{min-height:130px;resize:vertical;line-height:1.5}
+textarea{min-height:130px;resize:vertical;line-height:1.5;flex:1}
 .lin{display:flex;gap:10px;flex-wrap:wrap}
 .lin > *{flex:1 1 120px}
 button{font:900 15px Nunito;color:var(--ink);background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.16);border-radius:99px;padding:12px 18px;min-height:48px;cursor:pointer;transition:translate .15s,box-shadow .15s,background .15s,border-color .15s}
@@ -69,11 +74,13 @@ button.perigo{color:#ffb4a8}
 .previa span{display:block;margin:-4px 0 8px;font:900 10px Nunito;letter-spacing:2px;color:var(--mute)}
 /* placar */
 .dois{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
-.lado{display:flex;flex-direction:column;gap:12px;padding:16px;border-radius:22px;background:#0d1c15;border:1px solid var(--linha)}
+.lado{display:flex;flex-direction:column;justify-content:space-between;gap:12px;padding:16px;border-radius:22px;background:#0d1c15;border:1px solid var(--linha)}
 .pts{display:grid;grid-template-columns:60px 1fr 60px;align-items:center;gap:8px}
 .pts span{font:400 72px/1 Anton;text-align:center;font-variant-numeric:tabular-nums}
 .pts button{width:60px;height:60px;min-height:0;padding:0;border-radius:50%;font:400 32px/1 Anton}
 .pts button.mais{background:var(--lar);color:var(--esc);border-color:var(--lar)}
+#cPlacar .dois{flex:1}
+#cLinks #links{flex:1;display:flex;flex-direction:column;justify-content:space-between}
 /* meta */
 .barra{height:16px;border-radius:99px;background:#22352a;overflow:hidden}
 .barra i{display:block;height:100%;border-radius:99px;background:repeating-linear-gradient(-45deg,var(--lar) 0 10px,#f4a04a 10px 20px);transition:width .5s}
@@ -132,7 +139,7 @@ button.perigo{color:#ffb4a8}
 </div>
 
 <main id="app" hidden>
-  <section class="card larga" aria-labelledby="hTela">
+  <section class="card" id="cTela" aria-labelledby="hTela">
     <span class="rot">01 — TELA</span>
     <h2 id="hTela">TELA DA <span class="contorno">LIVE</span></h2>
     <p class="dica">Cobre a cena toda. Toque em "Jogo" para voltar ao normal.</p>
@@ -145,7 +152,7 @@ button.perigo{color:#ffb4a8}
     <label style="max-width:260px">Horário do "começando em breve"<input type="time" id="hora"></label>
   </section>
 
-  <section class="card" aria-labelledby="hPlacar">
+  <section class="card" id="cPlacar" aria-labelledby="hPlacar">
     <span class="rot">02 — PLACAR</span>
     <h2 id="hPlacar">PLACAR <span class="contorno">X1</span></h2>
     <div class="previa"><span>NA LIVE</span><iframe src="overlay.html#peca-placar" title="Prévia do placar" style="aspect-ratio:760/214" tabindex="-1"></iframe></div>
@@ -170,6 +177,7 @@ button.perigo{color:#ffb4a8}
     </div>
   </section>
 
+  <div class="lateral">
   <section class="card" aria-labelledby="hMeta">
     <span class="rot">03 — META</span>
     <h2 id="hMeta">META DE <span class="contorno">PRESENTES</span></h2>
@@ -193,8 +201,9 @@ button.perigo{color:#ffb4a8}
     <p class="dica">Um por linha. Eles se revezam a cada 6 segundos.</p>
     <textarea id="cItens"></textarea>
   </section>
+  </div>
 
-  <section class="card" aria-labelledby="hCenas">
+  <section class="card" id="cCenas" aria-labelledby="hCenas">
     <span class="rot">05 — CENAS</span>
     <h2 id="hCenas">PEÇAS NAS <span class="contorno">CENAS</span></h2>
     <div id="sws"></div>
@@ -204,7 +213,7 @@ button.perigo{color:#ffb4a8}
     </div>
   </section>
 
-  <section class="card larga" aria-labelledby="hLinks">
+  <section class="card" id="cLinks" aria-labelledby="hLinks">
     <span class="rot">06 — LINKS</span>
     <h2 id="hLinks">LINKS PARA <span class="contorno">A LIVE</span></h2>
     <p class="dica">Cole como fonte de navegador no TikTok LIVE Studio ou no OBS, com o tamanho indicado.</p>
