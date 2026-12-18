@@ -22,6 +22,8 @@ body.edit #palco{outline:3px dashed rgba(245,235,221,.35);background:repeating-c
 .zona span{position:absolute;left:12px;top:8px;font:900 22px Nunito;color:rgba(255,150,130,.95);text-transform:uppercase}
 
 .pc{position:absolute;transform-origin:0 0;transition:opacity .4s}
+.placar,.meta,.canal{position:relative}
+.pc.placar,.pc.meta,.pc.canal{position:absolute}
 .pc.off{opacity:0;pointer-events:none}
 body.edit .pc{cursor:grab;outline:3px solid transparent;outline-offset:8px}
 body.edit .pc:hover{outline-color:rgba(238,138,42,.5)}
@@ -36,7 +38,7 @@ body.edit .pc.sel .rot,body.edit .pc:hover .rot{display:block}
 .stk{background:var(--bg);border:5px solid var(--esc);border-radius:24px;box-shadow:0 9px 0 var(--esc),0 18px 40px rgba(0,0,0,.45)}
 
 /* ---- placar X1 ---- */
-.placar{width:760px;height:214px;position:relative}
+.placar{width:760px;height:214px}
 .placar .caixa{position:absolute;inset:0 0 9px 0;overflow:hidden;display:flex;flex-direction:column}
 .placar .topo{height:52px;display:flex;align-items:center;gap:10px;padding:0 22px;background:var(--lar);color:var(--esc);font:400 28px/1 var(--anton);letter-spacing:1px;border-bottom:5px solid var(--esc)}
 .placar .topo svg{flex:none}
@@ -63,7 +65,7 @@ body.edit .pc.sel .rot,body.edit .pc:hover .rot{display:block}
 @keyframes voa{to{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}}
 
 /* ---- meta ---- */
-.meta{width:900px;height:118px;position:relative}
+.meta{width:900px;height:118px}
 .meta .caixa{position:absolute;inset:0 0 9px 0;padding:14px 24px 16px;display:flex;flex-direction:column;justify-content:space-between}
 .meta .l1{display:flex;align-items:baseline;justify-content:space-between;gap:16px}
 .meta .tx{font:400 34px/1 var(--lil);color:var(--creme);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -76,7 +78,7 @@ body.edit .pc.sel .rot,body.edit .pc:hover .rot{display:block}
 @keyframes listra{to{background-position:45px 0}}
 
 /* ---- @ do canal ---- */
-.canal{width:640px;height:104px;position:relative}
+.canal{width:640px;height:104px}
 .canal .caixa{position:absolute;inset:0 0 9px 0;display:flex;align-items:center;gap:16px;padding:0 22px 0 14px;overflow:hidden}
 .canal .ic{flex:none;width:62px;height:62px;border-radius:16px;border:4px solid var(--esc);display:grid;place-items:center;background:var(--lar);color:var(--esc)}
 .canal .tx{font:400 38px/1 var(--anton);color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;animation:sobe .6s cubic-bezier(.2,1.2,.4,1)}
@@ -187,6 +189,7 @@ body.edit #palco.fundo{background-size:cover;background-position:center}
     w.querySelector('[data-t]').textContent = p.titulo || 'X1 DO CHAT';
     w.querySelector('[data-a]').textContent = p.a || 'JOGADOR 1';
     w.querySelector('[data-b]').textContent = p.b || 'JOGADOR 2';
+    ['[data-a]', '[data-b]'].forEach(function(q){ var n = w.querySelector(q), L = n.textContent.length; n.parentNode.style.fontSize = (L > 15 ? 26 : L > 12 ? 31 : L > 10 ? 36 : 42) + 'px'; });
     var ea = w.querySelector('[data-pa]'), eb = w.querySelector('[data-pb]');
     [['pa', ea], ['pb', eb]].forEach(function(x){
       var v = +p[x[0]] || 0;
