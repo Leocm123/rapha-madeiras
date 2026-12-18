@@ -103,7 +103,7 @@ html{scrollbar-color:#EE8A2A #0B1712}::-webkit-scrollbar{width:10px;height:10px}
   </div>
   <div class="heroArte" style="flex: 1 1 400px; min-width: 0; position: relative; display: flex; flex-direction: column; align-items: center; padding: 16px 0 104px">
     <div class="selo" style="position: relative; flex: none; margin-bottom: 12px; width: 104px; height: 104px; border-radius: 50%; background: #0B1712; border: 1px solid rgba(238,138,42,.5); display: flex; align-items: center; justify-content: center">
-      <svg class="gira" viewBox="0 0 120 120" width="98" height="98" aria-hidden="true" style="position: absolute"><defs><path id="circ" d="M60 60 m-46 0 a46 46 0 1 1 92 0 a46 46 0 1 1 -92 0"/></defs><text fill="#EE8A2A" font-family="Anton, sans-serif" font-size="12"><textPath href="#circ" textLength="286" lengthAdjust="spacing">TODO DIA • 21H • AO VIVO • MADEIREIROS •&#160;</textPath></text></svg>
+      <svg class="gira" viewBox="0 0 120 120" width="98" height="98" aria-hidden="true" style="position: absolute"><defs><path id="circ" d="M60 60 m-46 0 a46 46 0 1 1 92 0 a46 46 0 1 1 -92 0"/></defs><text fill="#EE8A2A" font-family="Anton, sans-serif" font-size="12" letter-spacing="2.4"><textPath href="#circ" data-anel>TODO DIA • 21H • AO VIVO • MADEIREIROS •&#160;</textPath></text></svg>
       <span style="width: 38px; height: 38px; border-radius: 50%; background: #EE8A2A; color: #1B120A; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
     </div>
     <div aria-hidden="true" style="position: absolute; inset: 14% 10%; border-radius: 50%; background: radial-gradient(circle, rgba(238,138,42,.4), rgba(238,138,42,0) 68%)"></div>
@@ -420,6 +420,21 @@ html{scrollbar-color:#EE8A2A #0B1712}::-webkit-scrollbar{width:10px;height:10px}
     if (b1) b1.addEventListener('click', function(){ mover(-1); });
     if (b2) b2.addEventListener('click', function(){ mover(1); });
   }
+})();
+
+// anel de texto girando: ajusta o espaçamento para fechar a volta certinha
+(function(){
+  function ajustar(){
+    document.querySelectorAll('[data-anel]').forEach(function(tp){
+      var path = document.querySelector(tp.getAttribute('href')); if (!path) return;
+      var volta = path.getTotalLength(), txt = tp.parentNode;
+      txt.setAttribute('letter-spacing', '0');
+      var L = txt.getComputedTextLength(), n = tp.textContent.length;
+      if (n && L) txt.setAttribute('letter-spacing', ((volta - L) / n).toFixed(3));
+    });
+  }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(ajustar); else ajustar();
+  window.addEventListener('load', ajustar);
 })();
 
 </script>
