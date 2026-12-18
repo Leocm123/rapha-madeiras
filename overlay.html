@@ -127,7 +127,7 @@ body.edit .pc.sel .rot,body.edit .pc:hover .rot{display:block}
   function escala(){
     var W = vp.clientWidth, H = vp.clientHeight, pad = modo === 'editar' ? 24 : 0;
     var s = Math.min((W - pad*2) / dims.w, (H - pad*2) / dims.h);
-    if (modo === 'peca' && !exemplo) s = Math.min(s, 1) || 1;
+    if (!isFinite(s) || s <= 0) s = 1;
     palco.style.transform = 'translate(' + ((W - dims.w*s)/2) + 'px,' + ((H - dims.h*s)/2) + 'px) scale(' + s + ')';
     palco._s = s;
   }

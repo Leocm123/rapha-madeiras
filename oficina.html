@@ -10,92 +10,145 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0B1712;--card:#10201a;--linha:rgba(255,255,255,.1);--ink:#F5EBDD;--mute:#B9B29C;--lar:#EE8A2A;--mos:#E0A83C;--verm:#B7372B;--esc:#1B120A;--verde:#2E5B3F}
+:root{--bg:#0B1712;--ink:#F5EBDD;--mute:#C9C0AA;--lar:#EE8A2A;--mos:#E0A83C;--verm:#B7372B;--esc:#1B120A;--linha:rgba(255,255,255,.1)}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html{scrollbar-color:#EE8A2A #0B1712}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:Nunito,system-ui,sans-serif;font-size:16px}
+::-webkit-scrollbar{width:10px}::-webkit-scrollbar-track{background:#0B1712}::-webkit-scrollbar-thumb{background:#EE8A2A;border-radius:99px;border:2px solid #0B1712}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Nunito,system-ui,sans-serif;font-size:16px;overflow-x:clip}
 a{color:var(--lar)}
-.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;padding:12px 16px;background:rgba(11,23,18,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--linha)}
-.top img{width:42px;height:42px}
-.top b{font:400 24px Anton;letter-spacing:1px}
-.top .tag{font:900 11px Nunito;letter-spacing:2px;padding:4px 10px;border-radius:99px;background:var(--mos);color:var(--esc)}
+.xadrez{height:12px;background-color:#B7372B;background-image:repeating-linear-gradient(90deg,rgba(0,0,0,.45) 0 14px,transparent 14px 28px),repeating-linear-gradient(0deg,rgba(0,0,0,.45) 0 14px,transparent 14px 28px)}
+.contorno{color:transparent;-webkit-text-stroke:1.5px var(--lar)}
+/* topo */
+.top{position:sticky;top:0;z-index:5;background:rgba(11,23,18,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--linha)}
+.top .in{max-width:1240px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:12px}
+.top img{width:46px;height:46px}
+.top .nome{font:400 22px Anton;letter-spacing:1px;color:var(--ink);text-decoration:none}
+.pill{font:900 11px Nunito;letter-spacing:2px;padding:6px 12px;border-radius:99px;border:1px solid rgba(238,138,42,.6);color:var(--lar)}
+.pill.demo{background:var(--mos);border-color:var(--mos);color:var(--esc)}
 .top .eu{margin-left:auto;display:flex;align-items:center;gap:10px;font-weight:800;font-size:14px;color:var(--mute)}
-main{max-width:1100px;margin:0 auto;padding:20px 16px 80px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px;align-items:start}
-.card{background:var(--card);border:1px solid var(--linha);border-radius:22px;padding:20px;display:flex;flex-direction:column;gap:14px}
-.card h2{margin:0;font:400 26px Anton;letter-spacing:.5px;display:flex;align-items:center;gap:10px}
-.card h2 small{margin-left:auto;font:800 12px Nunito;letter-spacing:1px;color:var(--mute)}
-.card p.dica{margin:-6px 0 0;color:var(--mute);font-size:14px}
-label{display:flex;flex-direction:column;gap:6px;font-weight:800;font-size:13px;color:var(--mute);letter-spacing:.5px}
-input,textarea{font:700 17px Nunito;color:var(--ink);background:#0b1712;border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:12px 14px;width:100%}
-input:focus,textarea:focus{outline:2px solid var(--lar);outline-offset:1px}
-textarea{min-height:120px;resize:vertical}
+.top .site{margin-left:auto;font-weight:800;font-size:14px;text-decoration:none;color:var(--mute);padding:10px 14px;border:1px solid rgba(255,255,255,.14);border-radius:99px}
+.top .eu + .site{margin-left:0}
+@media (max-width:560px){.top .nome,.top .site{display:none}.top .eu{margin-left:auto}}
+/* cabeçalho */
+.cab{max-width:1240px;margin:0 auto;padding:40px 20px 8px;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 32px}
+.cab h1{margin:0;font:400 clamp(56px,9vw,112px)/.9 Anton}
+.cab h1 span{display:block}
+.cab p{margin:0;max-width:420px;color:var(--mute);font-size:17px;line-height:1.55}
+/* grade */
+main{max-width:1240px;margin:0 auto;padding:24px 20px 96px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:20px;align-items:start}
+.card{background:rgba(255,255,255,.03);border:1px solid var(--linha);border-radius:28px;padding:24px;display:flex;flex-direction:column;gap:16px}
+.card.larga{grid-column:1/-1}
+.rot{font:900 13px Nunito;letter-spacing:3px;color:var(--lar)}
+.card h2{margin:-8px 0 0;font:400 40px/.95 Anton}
+.card p.dica{margin:-4px 0 0;color:var(--mute);font-size:15px;line-height:1.5}
+label{display:flex;flex-direction:column;gap:8px;font-weight:900;font-size:12px;letter-spacing:1.5px;color:var(--mute);text-transform:uppercase}
+input,textarea{font:800 17px Nunito;color:var(--ink);background:#0d1c15;border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:13px 16px;width:100%;text-transform:none;letter-spacing:0}
+input:focus,textarea:focus{outline:2px solid var(--lar);outline-offset:2px;border-color:transparent}
+textarea{min-height:130px;resize:vertical;line-height:1.5}
 .lin{display:flex;gap:10px;flex-wrap:wrap}
 .lin > *{flex:1 1 120px}
-button{font:900 15px Nunito;color:var(--ink);background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:12px 14px;min-height:48px;cursor:pointer}
-button:hover{border-color:var(--lar)}
+button{font:900 15px Nunito;color:var(--ink);background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.16);border-radius:99px;padding:12px 18px;min-height:48px;cursor:pointer;transition:translate .15s,box-shadow .15s,background .15s,border-color .15s}
+button:hover{translate:0 -2px;border-color:var(--lar)}
+button:active{translate:0 1px}
 button.pri{background:var(--lar);color:var(--esc);border-color:var(--lar)}
+button.pri:hover{box-shadow:0 10px 26px rgba(238,138,42,.3)}
 button.perigo{color:#ffb4a8}
-.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.seg button[aria-pressed="true"]{background:var(--lar);color:var(--esc);border-color:var(--lar)}
-.lado{display:flex;flex-direction:column;gap:10px;padding:14px;border-radius:18px;background:#0b1712;border:1px solid var(--linha)}
-.pts{display:grid;grid-template-columns:64px 1fr 64px;align-items:center;gap:8px}
-.pts span{font:400 64px/1 Anton;text-align:center;font-variant-numeric:tabular-nums}
-.pts button{font:400 34px/1 Anton;min-height:64px;padding:0}
+/* telas */
+.telas{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px}
+.telas button{border-radius:20px;min-height:96px;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:10px;text-align:left;padding:16px}
+.telas button b{font:400 clamp(19px,2.2vw,24px)/1 Anton;letter-spacing:.5px}
+.telas button small{font:800 12px Nunito;color:var(--mute);letter-spacing:.5px}
+.telas button[aria-pressed="true"]{background:var(--lar);color:var(--esc);border-color:var(--lar)}
+.telas button[aria-pressed="true"] small{color:#4a2a0d}
+.telas button i{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.25)}
+.telas button[aria-pressed="true"] i{background:var(--verm);box-shadow:0 0 0 4px rgba(183,55,43,.25)}
+/* prévia */
+.previa{position:relative;width:100%;border-radius:20px;background:repeating-conic-gradient(#132219 0 25%,#0f1c15 0 50%) 0 0/24px 24px;border:1px solid var(--linha);overflow:hidden;padding:14px}
+.previa iframe{display:block;width:100%;border:0;background:transparent;pointer-events:none}
+.previa span{display:block;margin:-4px 0 8px;font:900 10px Nunito;letter-spacing:2px;color:var(--mute)}
+/* placar */
+.dois{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.lado{display:flex;flex-direction:column;gap:12px;padding:16px;border-radius:22px;background:#0d1c15;border:1px solid var(--linha)}
+.pts{display:grid;grid-template-columns:60px 1fr 60px;align-items:center;gap:8px}
+.pts span{font:400 72px/1 Anton;text-align:center;font-variant-numeric:tabular-nums}
+.pts button{width:60px;height:60px;min-height:0;padding:0;border-radius:50%;font:400 32px/1 Anton}
 .pts button.mais{background:var(--lar);color:var(--esc);border-color:var(--lar)}
-.dois{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
-.sw{display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--linha);font-weight:800}
-.sw:first-of-type{border-top:0}
-.sw input{appearance:none;width:52px;height:30px;border-radius:99px;background:#2a3b31;border:0;padding:0;position:relative;cursor:pointer;flex:none}
-.sw input::after{content:'';position:absolute;left:4px;top:4px;width:22px;height:22px;border-radius:50%;background:#F5EBDD;transition:left .2s}
+/* meta */
+.barra{height:16px;border-radius:99px;background:#22352a;overflow:hidden}
+.barra i{display:block;height:100%;border-radius:99px;background:repeating-linear-gradient(-45deg,var(--lar) 0 10px,#f4a04a 10px 20px);transition:width .5s}
+.somas button{flex:1 1 70px;font:400 20px Anton;letter-spacing:.5px}
+/* chaves */
+.sw{display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;border-top:1px solid var(--linha);font-weight:800;font-size:15px;color:var(--ink);text-transform:none;letter-spacing:0}
+.sw:first-child{border-top:0}
+.sw em{font-style:normal;color:var(--mute);font-weight:700}
+.sw input{appearance:none;width:54px;height:32px;border-radius:99px;background:#2a3b31;border:0;padding:0;position:relative;cursor:pointer;flex:none}
+.sw input::after{content:'';position:absolute;left:4px;top:4px;width:24px;height:24px;border-radius:50%;background:#F5EBDD;transition:left .2s}
 .sw input:checked{background:var(--lar)}
 .sw input:checked::after{left:26px}
-.lk{display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center;padding:10px 0;border-top:1px solid var(--linha)}
-.lk:first-of-type{border-top:0}
-.lk b{display:block;font-weight:900}
-.lk small{color:var(--mute);font-weight:700}
-.lk button,.lk a{min-height:40px;padding:8px 12px;font-size:13px}
-.lk a{display:inline-flex;align-items:center;border:1px solid rgba(255,255,255,.18);border-radius:14px;color:var(--ink);text-decoration:none;font-weight:900}
-.barra{height:14px;border-radius:99px;background:#22352a;overflow:hidden}
-.barra i{display:block;height:100%;background:var(--lar);border-radius:99px;transition:width .4s}
+.grupo{font:900 12px Nunito;letter-spacing:2px;color:var(--lar);margin-top:6px}
+/* links */
+.lk{display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center;padding:14px 0;border-top:1px solid var(--linha)}
+.lk:first-child{border-top:0}
+.lk b{display:block;font:400 20px Anton;letter-spacing:.3px}
+.lk small{color:var(--mute);font-weight:800;font-size:13px}
+.lk button,.lk a{min-height:42px;padding:8px 16px;font-size:14px}
+.lk a{display:inline-flex;align-items:center;border:1px solid rgba(255,255,255,.16);border-radius:99px;color:var(--ink);text-decoration:none;font-weight:900}
+.lk a:hover{border-color:var(--lar)}
+/* entrada */
 .gate{min-height:80vh;display:grid;place-items:center;text-align:center;padding:24px}
-.gate div{display:flex;flex-direction:column;align-items:center;gap:16px;max-width:420px}
-.gate img{width:160px}
-.gate h1{margin:0;font:400 48px Anton}
-.toast{position:fixed;left:50%;bottom:20px;translate:-50% 0;background:var(--lar);color:var(--esc);font-weight:900;padding:12px 18px;border-radius:99px;box-shadow:0 10px 30px rgba(0,0,0,.4);z-index:9}
+.gate div{display:flex;flex-direction:column;align-items:center;gap:18px;max-width:440px}
+.gate img{width:180px;animation:fl 5s ease-in-out infinite}
+@keyframes fl{50%{translate:0 -12px}}
+.gate h1{margin:0;font:400 72px/.9 Anton}
+.gate p{color:var(--mute)}
+.toast{position:fixed;left:50%;bottom:24px;translate:-50% 0;background:var(--lar);color:var(--esc);font-weight:900;padding:13px 20px;border-radius:99px;box-shadow:0 12px 30px rgba(0,0,0,.45);z-index:9}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <header class="top">
-  <img src="img/logo.webp" alt="">
-  <b>OFICINA</b><span class="tag" id="tagModo" hidden>DEMONSTRAÇÃO</span>
-  <div class="eu" id="eu"></div>
+  <div class="xadrez" aria-hidden="true"></div>
+  <div class="in">
+    <img src="img/logo.webp" alt="">
+    <a class="nome" href="./">RAPHA MADEIRAS</a><span class="pill">OFICINA</span><span class="pill demo" id="tagModo" hidden>DEMONSTRAÇÃO</span>
+    <div class="eu" id="eu"></div>
+    <a class="site" href="./">Ver o site</a>
+  </div>
 </header>
 
 <section class="gate" id="gate" hidden>
   <div>
     <img src="img/logo.webp" alt="">
-    <h1>OFICINA</h1>
+    <h1>OFICINA <span class="contorno">DA LIVE</span></h1>
     <p id="gateTxt">Entre com a conta Google autorizada para controlar os overlays.</p>
     <button class="pri" id="btEntrar" type="button">Entrar com Google</button>
   </div>
 </section>
 
+<div id="cab" class="cab" hidden>
+  <h1>MESA DA <span class="contorno">LIVE</span></h1>
+  <p>Tudo que você muda aqui aparece na live em poucos segundos, no TikTok, no YouTube e na Twitch.</p>
+</div>
+
 <main id="app" hidden>
-  <section class="card" aria-labelledby="hTela">
-    <h2 id="hTela">TELA DA LIVE</h2>
-    <p class="dica">Cobre a cena toda. Use "Jogo" para voltar ao normal.</p>
-    <div class="seg" id="segTela">
-      <button type="button" data-tela="">Jogo</button>
-      <button type="button" data-tela="comecando">Começando em breve</button>
-      <button type="button" data-tela="volto">Volto já</button>
-      <button type="button" data-tela="encerrando">Encerrando</button>
+  <section class="card larga" aria-labelledby="hTela">
+    <span class="rot">01 — TELA</span>
+    <h2 id="hTela">TELA DA <span class="contorno">LIVE</span></h2>
+    <p class="dica">Cobre a cena toda. Toque em "Jogo" para voltar ao normal.</p>
+    <div class="telas" id="segTela">
+      <button type="button" data-tela=""><i></i><b>JOGO</b><small>Cena normal</small></button>
+      <button type="button" data-tela="comecando"><i></i><b>COMEÇANDO EM BREVE</b><small>Com contagem regressiva</small></button>
+      <button type="button" data-tela="volto"><i></i><b>VOLTO JÁ</b><small>Pausa rápida</small></button>
+      <button type="button" data-tela="encerrando"><i></i><b>ENCERRANDO</b><small>Próxima live e Discord</small></button>
     </div>
-    <label>Horário do "começando em breve"<input type="time" id="hora"></label>
+    <label style="max-width:260px">Horário do "começando em breve"<input type="time" id="hora"></label>
   </section>
 
   <section class="card" aria-labelledby="hPlacar">
-    <h2 id="hPlacar">PLACAR X1</h2>
+    <span class="rot">02 — PLACAR</span>
+    <h2 id="hPlacar">PLACAR <span class="contorno">X1</span></h2>
+    <div class="previa"><span>NA LIVE</span><iframe src="overlay.html#peca-placar" title="Prévia do placar" style="aspect-ratio:760/214" tabindex="-1"></iframe></div>
     <label>Título<input id="pTitulo" maxlength="24" placeholder="X1 DO CHAT"></label>
     <div class="dois">
       <div class="lado">
@@ -118,36 +171,43 @@ button.perigo{color:#ffb4a8}
   </section>
 
   <section class="card" aria-labelledby="hMeta">
-    <h2 id="hMeta">META</h2>
+    <span class="rot">03 — META</span>
+    <h2 id="hMeta">META DE <span class="contorno">PRESENTES</span></h2>
+    <div class="previa"><span>NA LIVE</span><iframe src="overlay.html#peca-meta" title="Prévia da meta" style="aspect-ratio:900/118" tabindex="-1"></iframe></div>
     <label>Texto<input id="mTexto" maxlength="40"></label>
     <div class="lin">
       <label>Valor atual<input id="mAtual" type="number" step="0.01" min="0" inputmode="decimal"></label>
       <label>Meta<input id="mAlvo" type="number" step="0.01" min="0" inputmode="decimal"></label>
-      <label style="flex:0 1 90px">Prefixo<input id="mPre" maxlength="4"></label>
+      <label style="flex:0 1 96px">Prefixo<input id="mPre" maxlength="4"></label>
     </div>
     <div class="barra"><i id="mBar"></i></div>
-    <div class="lin">
-      <button type="button" data-soma="1">+1</button><button type="button" data-soma="5">+5</button><button type="button" data-soma="10">+10</button><button type="button" id="btMetaZero">Zerar</button>
+    <div class="lin somas">
+      <button type="button" data-soma="1">+1</button><button type="button" data-soma="5">+5</button><button type="button" data-soma="10">+10</button><button type="button" id="btMetaZero">ZERAR</button>
     </div>
   </section>
 
   <section class="card" aria-labelledby="hCanal">
-    <h2 id="hCanal">@ DO CANAL</h2>
+    <span class="rot">04 — REDES</span>
+    <h2 id="hCanal">@ DO <span class="contorno">CANAL</span></h2>
+    <div class="previa"><span>NA LIVE</span><iframe src="overlay.html#peca-canal" title="Prévia do @ do canal" style="aspect-ratio:640/104" tabindex="-1"></iframe></div>
     <p class="dica">Um por linha. Eles se revezam a cada 6 segundos.</p>
     <textarea id="cItens"></textarea>
   </section>
 
   <section class="card" aria-labelledby="hCenas">
-    <h2 id="hCenas">PEÇAS NAS CENAS</h2>
+    <span class="rot">05 — CENAS</span>
+    <h2 id="hCenas">PEÇAS NAS <span class="contorno">CENAS</span></h2>
     <div id="sws"></div>
     <div class="lin">
-      <button type="button" onclick="location.href='overlay.html#editar-vertical'">Editar vertical</button>
+      <button type="button" class="pri" onclick="location.href='overlay.html#editar-vertical'">Editar vertical</button>
       <button type="button" onclick="location.href='overlay.html#editar-horizontal'">Editar horizontal</button>
     </div>
   </section>
 
-  <section class="card" aria-labelledby="hLinks">
-    <h2 id="hLinks">LINKS PARA A LIVE <small>FONTE DE NAVEGADOR</small></h2>
+  <section class="card larga" aria-labelledby="hLinks">
+    <span class="rot">06 — LINKS</span>
+    <h2 id="hLinks">LINKS PARA <span class="contorno">A LIVE</span></h2>
+    <p class="dica">Cole como fonte de navegador no TikTok LIVE Studio ou no OBS, com o tamanho indicado.</p>
     <div id="links"></div>
   </section>
 </main>
@@ -175,9 +235,10 @@ button.perigo{color:#ffb4a8}
     setVal('cItens', (e.canal.itens || []).join('\n'));
     var html = '';
     ['vertical', 'horizontal'].forEach(function(pal){
+      html += '<div class="grupo">' + (pal === 'vertical' ? 'VERTICAL · TIKTOK' : 'HORIZONTAL · YOUTUBE E TWITCH') + '</div>';
       Object.keys(OF.PECAS).forEach(function(k){
         var on = !!(D.cenas[pal][k] || {}).on;
-        html += '<label class="sw"><span>' + OF.PECAS[k].nome + ' · ' + (pal === 'vertical' ? 'TikTok' : 'YouTube/Twitch') + '</span><input type="checkbox" data-pal="' + pal + '" data-k="' + k + '"' + (on ? ' checked' : '') + '></label>';
+        html += '<label class="sw"><span>' + OF.PECAS[k].nome + '</span><input type="checkbox" data-pal="' + pal + '" data-k="' + k + '"' + (on ? ' checked' : '') + '></label>';
       });
     });
     $('sws').innerHTML = html;
@@ -236,7 +297,7 @@ button.perigo{color:#ffb4a8}
       if (!s.admin) { $('gate').hidden = false; $('gateTxt').textContent = 'A conta ' + (s.email || '') + ' não tem acesso à Oficina.'; $('btEntrar').textContent = 'Sair e trocar de conta'; $('btEntrar').onclick = function(){ api.sair().then(function(){ location.reload(); }); }; return; }
       if (!s.demo) $('eu').innerHTML = '<span>' + (s.email || '') + '</span><button type="button" id="btSair">Sair</button>';
       var bs = $('btSair'); if (bs) bs.onclick = function(){ api.sair().then(function(){ location.reload(); }); };
-      $('app').hidden = false;
+      $('app').hidden = false; $('cab').hidden = false;
       api.carregar().then(function(d){ D = d; render(); });
       api.ouvir(function(d){ D = d; render(); });
     }).catch(function(){ $('gate').hidden = false; });
