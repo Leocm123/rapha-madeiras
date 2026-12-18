@@ -68,6 +68,15 @@ button.perigo{color:#ffb4a8}
 .telas button[aria-pressed="true"] small{color:#4a2a0d}
 .telas button i{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.25)}
 .telas button[aria-pressed="true"] i{background:var(--verm);box-shadow:0 0 0 4px rgba(183,55,43,.25)}
+/* prévia das telas */
+.telaGrid{display:flex;flex-wrap:wrap;align-items:flex-start;gap:20px}
+.telaPrev{flex:1 1 420px;display:flex;flex-direction:column;gap:10px}
+.ori{display:flex;gap:6px}.ori button{min-height:38px;padding:6px 14px;font-size:13px}
+.ori button[aria-pressed="true"]{background:var(--lar);color:var(--esc);border-color:var(--lar)}
+.tv{border-radius:18px;overflow:hidden;border:1px solid var(--linha);background:#000;align-self:flex-start}
+.tv iframe{display:block;border:0;width:100%;height:100%;pointer-events:none}
+.tv.vertical{width:min(100%,250px);aspect-ratio:9/16}
+.tv.horizontal{width:min(100%,560px);aspect-ratio:16/9}
 /* prévia */
 .previa{position:relative;width:100%;border-radius:20px;background:repeating-conic-gradient(#132219 0 25%,#0f1c15 0 50%) 0 0/24px 24px;border:1px solid var(--linha);overflow:hidden;padding:14px}
 .previa iframe{display:block;width:100%;border:0;background:transparent;pointer-events:none}
@@ -149,7 +158,15 @@ button.perigo{color:#ffb4a8}
       <button type="button" data-tela="volto"><i></i><b>VOLTO JÁ</b><small>Pausa rápida</small></button>
       <button type="button" data-tela="encerrando"><i></i><b>ENCERRANDO</b><small>Próxima live e Discord</small></button>
     </div>
-    <label style="max-width:260px">Horário do "começando em breve"<input type="time" id="hora"></label>
+    <div class="telaGrid">
+      <div class="telaPrev">
+        <div class="lin" style="flex-wrap:nowrap"><span class="rot" id="prevNome" style="flex:1 1 auto">PRÉVIA · JOGO</span>
+          <div class="ori"><button type="button" data-ori="vertical" aria-pressed="true">Vertical</button><button type="button" data-ori="horizontal" aria-pressed="false">Horizontal</button></div></div>
+        <div class="tv" id="tv"><iframe id="ifTela" title="Prévia da tela da live" tabindex="-1"></iframe></div>
+        <p class="dica">Passe o mouse (ou segure o dedo) num cartão para ver a tela antes de colocar no ar.</p>
+      </div>
+      <label style="max-width:260px">Horário do "começando em breve"<input type="time" id="hora"></label>
+    </div>
   </section>
 
   <section class="card" id="cPlacar" aria-labelledby="hPlacar">
@@ -237,6 +254,7 @@ button.perigo{color:#ffb4a8}
     if (!D) return; var e = D.estado;
     document.querySelectorAll('#segTela button').forEach(function(b){ b.setAttribute('aria-pressed', String((b.dataset.tela || '') === (e.tela || ''))); });
     setVal('hora', e.comecandoHora);
+    if (!document.querySelector('#segTela button:hover')) mostrarPrevia(e.tela);
     setVal('pTitulo', e.placar.titulo); setVal('pA', e.placar.a); setVal('pB', e.placar.b);
     $('vPa').textContent = e.placar.pa || 0; $('vPb').textContent = e.placar.pb || 0;
     setVal('mTexto', e.meta.texto); setVal('mAtual', e.meta.atual); setVal('mAlvo', e.meta.alvo); setVal('mPre', e.meta.prefixo);
@@ -252,6 +270,25 @@ button.perigo{color:#ffb4a8}
     });
     $('sws').innerHTML = html;
   }
+
+  // prévia das telas
+  var ori = 'vertical', prevQ = null;
+  function nomeTela(q){ return { '': 'JOGO', comecando: 'COMEÇANDO EM BREVE', volto: 'VOLTO JÁ', encerrando: 'ENCERRANDO' }[q || ''] || 'JOGO'; }
+  function mostrarPrevia(q){
+    q = q || ''; $('prevNome').textContent = 'PRÉVIA · ' + nomeTela(q); $('tv').className = 'tv ' + ori;
+    var alvo = 'overlay.html#tela-' + (q || 'jogo') + '-' + ori, f = $('ifTela');
+    if (prevQ === alvo) return; prevQ = alvo;
+    var mesma = f.src && f.src.split('#')[0] === new URL('overlay.html', location.href).href && q && f.src.indexOf('#tela-jogo') < 0 && f.src.indexOf('-' + ori) > 0;
+    if (mesma) f.contentWindow.location.hash = 'tela-' + q + '-' + ori; else f.src = alvo;
+  }
+  function telaAtiva(){ return (D && D.estado.tela) || ''; }
+  document.querySelectorAll('#segTela button').forEach(function(b){
+    b.addEventListener('mouseenter', function(){ mostrarPrevia(b.dataset.tela); });
+    b.addEventListener('focus', function(){ mostrarPrevia(b.dataset.tela); });
+    b.addEventListener('mouseleave', function(){ mostrarPrevia(telaAtiva()); });
+    b.addEventListener('touchstart', function(){ mostrarPrevia(b.dataset.tela); }, { passive: true });
+  });
+  document.querySelectorAll('[data-ori]').forEach(function(b){ b.onclick = function(){ ori = b.dataset.ori; document.querySelectorAll('[data-ori]').forEach(function(x){ x.setAttribute('aria-pressed', String(x === b)); }); prevQ = null; mostrarPrevia(telaAtiva()); }; });
 
   // tela
   $('segTela').addEventListener('click', function(ev){ var b = ev.target.closest('button'); if (b) salvar({ estado: { tela: b.dataset.tela || '' } }); });

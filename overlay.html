@@ -15,7 +15,7 @@
 html,body{margin:0;height:100%;overflow:hidden;background:transparent;color:var(--ink);font-family:Nunito,system-ui,sans-serif}
 body.edit{background:#070d0a}
 #vp{position:absolute;inset:0;overflow:hidden}
-body.edit #vp{top:64px}
+body.edit #vp{top:var(--barh,64px)}
 #palco{position:absolute;left:0;top:0;transform-origin:0 0}
 body.edit #palco{outline:3px dashed rgba(245,235,221,.35);background:repeating-conic-gradient(#14231a 0 25%,#0f1b14 0 50%) 0 0/48px 48px}
 .zona{position:absolute;border:3px dashed rgba(255,80,60,.5);background:rgba(255,80,60,.07);pointer-events:none}
@@ -97,7 +97,14 @@ body.edit .pc.sel .rot,body.edit .pc:hover .rot{display:block}
 .tela .faixa{position:absolute;left:0;right:0;bottom:0;height:34px;background-color:var(--verm);background-image:repeating-linear-gradient(90deg,rgba(0,0,0,.45) 0 17px,transparent 17px 34px),repeating-linear-gradient(0deg,rgba(0,0,0,.45) 0 17px,transparent 17px 34px)}
 
 /* barra do editor / exemplo */
-#barra{position:fixed;left:0;right:0;top:0;height:64px;display:flex;align-items:center;gap:10px;padding:0 16px;background:#0f1d15;border-bottom:1px solid rgba(255,255,255,.1);font:800 15px Nunito;z-index:10}
+#barra{position:fixed;left:0;right:0;top:0;min-height:64px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:10px 16px;background:#0f1d15;border-bottom:1px solid rgba(255,255,255,.1);font:800 15px Nunito;z-index:10}
+#barra .grp{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+#barra .lbl{font:900 11px Nunito;letter-spacing:2px;color:var(--mute);margin:0 2px}
+#barra .chk{display:inline-flex;align-items:center;gap:6px;font:800 13px Nunito;padding:8px 12px;border-radius:99px;border:1px solid rgba(255,255,255,.18);cursor:pointer}
+#barra .chk input{accent-color:#EE8A2A}
+#barra [aria-pressed="true"]{background:var(--lar);color:var(--esc);border-color:var(--lar)}
+#barra .ajuda{flex-basis:100%;font:700 13px Nunito;color:var(--mute)}
+body.edit #palco.fundo{background-size:cover;background-position:center}
 #barra b{font:400 22px var(--anton);letter-spacing:1px;margin-right:auto}
 #barra button,#barra a{font:800 14px Nunito;color:var(--ink);background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);border-radius:99px;padding:10px 16px;cursor:pointer;text-decoration:none}
 #barra .pri{background:var(--lar);color:var(--esc);border-color:var(--lar)}
@@ -118,6 +125,7 @@ body.edit .pc.sel .rot,body.edit .pc:hover .rot{display:block}
   var modo, palcoNome = 'vertical', pecaSo = null;
   if (/^editar-/.test(hash)) { modo = 'editar'; palcoNome = hash.slice(7) === 'horizontal' ? 'horizontal' : 'vertical'; }
   else if (/^peca-/.test(hash)) { modo = 'peca'; pecaSo = hash.slice(5); if (!P[pecaSo]) pecaSo = 'placar'; }
+  else if (/^tela-/.test(hash)) { var tp = hash.split('-'); modo = 'tela'; var telaFixa = tp[1] || ''; palcoNome = tp[2] === 'horizontal' ? 'horizontal' : 'vertical'; if (telaFixa === 'jogo') { modo = 'cena'; exemplo = true; telaFixa = ''; } }
   else { modo = 'cena'; palcoNome = hash === 'cena-horizontal' ? 'horizontal' : 'vertical'; }
   if (modo === 'editar') document.body.classList.add('edit');
 
@@ -126,6 +134,7 @@ body.edit .pc.sel .rot,body.edit .pc:hover .rot{display:block}
   palco.style.width = dims.w + 'px'; palco.style.height = dims.h + 'px';
   function escala(){
     var W = vp.clientWidth, H = vp.clientHeight, pad = modo === 'editar' ? 24 : 0;
+    if (modo === 'editar') { var bh = document.getElementById('barra').offsetHeight; document.body.style.setProperty('--barh', bh + 'px'); H = window.innerHeight - bh; }
     var s = Math.min((W - pad*2) / dims.w, (H - pad*2) / dims.h);
     if (!isFinite(s) || s <= 0) s = 1;
     palco.style.transform = 'translate(' + ((W - dims.w*s)/2) + 'px,' + ((H - dims.h*s)/2) + 'px) scale(' + s + ')';
@@ -224,6 +233,7 @@ body.edit .pc.sel .rot,body.edit .pc:hover .rot{display:block}
   }
   function montarTela(qual, hora){
     if (tela && tela.dataset.q === qual) return;
+    if (modo === 'tela' && !qual) qual = '';
     if (tela) { tela.remove(); tela = null; }
     if (!qual || modo === 'peca') return;
     var hz = palcoNome === 'horizontal';
@@ -247,7 +257,7 @@ body.edit .pc.sel .rot,body.edit .pc:hover .rot{display:block}
   }
   var selecionada = null;
   function montarPecas(){
-    var lista = modo === 'peca' ? [pecaSo] : Object.keys(P);
+    var lista = modo === 'peca' ? [pecaSo] : modo === 'tela' ? [] : Object.keys(P);
     lista.forEach(function(k){
       var w = CRIA[k](); w.classList.add('pc'); w.dataset.k = k;
       if (modo === 'editar') {
@@ -265,19 +275,23 @@ body.edit .pc.sel .rot,body.edit .pc:hover .rot{display:block}
   }
   function aplicar(d){
     var e = d.estado;
-    if (exemplo) e = OF.merge(e, { placar: { a: 'LENHADOR_01', b: 'MADEIREIRO_02', pa: 4, pb: 3 }, meta: { atual: 17.34, alvo: 50 } });
+    if (exemplo || dadosTeste) e = OF.merge(e, { placar: { a: 'LENHADOR_01', b: 'MADEIREIRO_02', pa: 4, pb: 3 }, meta: { atual: 17.34, alvo: 50 } });
+    if (vencTeste) e = OF.merge(e, { placar: { vencedor: e.placar.a || 'LENHADOR_01' } });
+    ultimoD = d;
     cena = OF.clone(d.cenas[palcoNome] || {});
     Object.keys(nos).forEach(function(k){ posicionar(k, cena[k] || { x: 0, y: 0, s: 1, on: true }); });
     if (nos.placar) atualizarPlacar(nos.placar, e.placar);
     if (nos.meta) atualizarMeta(nos.meta, e.meta);
     var itens = (e.canal && e.canal.itens) || [];
     if (JSON.stringify(itens) !== JSON.stringify(canalItens)) { canalItens = itens; canalIdx = 0; mostrarCanal(); }
-    if (modo !== 'editar') montarTela(exemplo ? '' : e.tela, e.comecandoHora);
+    if (modo === 'tela') montarTela(telaFixa, e.comecandoHora);
+    else if (modo === 'editar') montarTela(telaTeste, e.comecandoHora);
+    else montarTela(exemplo ? '' : e.tela, e.comecandoHora);
     if (tela) tela._hora = e.comecandoHora;
   }
 
   // ---------- editor ----------
-  function salvarPos(k){ var patch = { cenas: {} }; patch.cenas[palcoNome] = {}; patch.cenas[palcoNome][k] = cena[k]; return api.salvar(patch); }
+  function salvarPos(k){ var c = cena[k], patch = { cenas: {} }; patch.cenas[palcoNome] = {}; patch.cenas[palcoNome][k] = { x: c.x, y: c.y, s: c.s, on: c.on }; return api.salvar(patch); }
   function arrastar(w, rz, k){
     function ponto(ev){ var r = palco.getBoundingClientRect(), s = palco._s || 1; return { x: (ev.clientX - r.left)/s, y: (ev.clientY - r.top)/s }; }
     w.addEventListener('pointerdown', function(ev){
@@ -295,28 +309,57 @@ body.edit .pc.sel .rot,body.edit .pc:hover .rot{display:block}
       rz.addEventListener('pointermove', mv); rz.addEventListener('pointerup', up);
     });
   }
-  function selecionar(k){ selecionada = k; Object.keys(nos).forEach(function(x){ nos[x].classList.toggle('sel', x === k); }); var b = document.getElementById('btVer'); if (b) b.textContent = cena[k].on ? 'Esconder peça' : 'Mostrar peça'; }
+  function selecionar(k){ selecionada = k; Object.keys(nos).forEach(function(x){ nos[x].classList.toggle('sel', x === k); }); }
   function okSalvo(){ var s = document.getElementById('salvo'); if (!s) return; s.textContent = 'Salvo ✓'; clearTimeout(s._t); s._t = setTimeout(function(){ s.textContent = ''; }, 1500); }
+  var telaTeste = '', vencTeste = false, dadosTeste = false, ultimoD = null;
+  var FUNDO_KEY = 'raphaOficina.fundo.' + palcoNome;
+  function aplicarFundo(){ var u = null; try { u = localStorage.getItem(FUNDO_KEY); } catch (e) {} palco.classList.toggle('fundo', !!u); palco.style.backgroundImage = u ? 'url("' + u + '")' : ''; }
+  function reaplicar(){ if (ultimoD) aplicar(ultimoD); }
   function barraEditor(){
     var b = document.getElementById('barra'); b.hidden = false;
-    var outro = palcoNome === 'vertical' ? 'horizontal' : 'vertical';
-    b.innerHTML = '<a href="oficina.html">← Oficina</a><b>EDITANDO · ' + (palcoNome === 'vertical' ? 'VERTICAL 1080×1920 (TIKTOK)' : 'HORIZONTAL 1920×1080 (YOUTUBE E TWITCH)') + '</b>' +
-      '<span id="salvo" class="ok"></span><button id="btVer" type="button">Esconder peça</button><button id="btPadrao" type="button">Posições padrão</button><a href="#editar-' + outro + '" id="btOutro">Ir para ' + outro + '</a>';
-    document.getElementById('btVer').onclick = function(){ if (!selecionada) return; cena[selecionada].on = !cena[selecionada].on; posicionar(selecionada, cena[selecionada]); selecionar(selecionada); salvarPos(selecionada).then(okSalvo); };
+    var sw = function(p){ return '<a href="#editar-' + p + '" aria-pressed="' + (palcoNome === p) + '" data-troca>' + (p === 'vertical' ? 'Vertical · TikTok' : 'Horizontal · YouTube/Twitch') + '</a>'; };
+    var pecas = Object.keys(P).map(function(k){ return '<label class="chk"><input type="checkbox" data-on="' + k + '"' + ((cena && cena[k] && cena[k].on) ? ' checked' : '') + '>' + esc(P[k].nome) + '</label>'; }).join('');
+    var telas = [['', 'Nenhuma'], ['comecando', 'Começando'], ['volto', 'Volto já'], ['encerrando', 'Encerrando']].map(function(t){ return '<button type="button" data-tt="' + t[0] + '" aria-pressed="' + (telaTeste === t[0]) + '">' + t[1] + '</button>'; }).join('');
+    b.innerHTML = '<a href="oficina.html">← Oficina</a><b>EDITOR DE CENAS</b><span id="salvo" class="ok"></span>' +
+      '<div class="grp">' + sw('vertical') + sw('horizontal') + '</div>' +
+      '<div class="grp"><span class="lbl">PEÇAS</span>' + pecas + '</div>' +
+      '<div class="grp"><span class="lbl">TESTAR TELA</span>' + telas + '</div>' +
+      '<div class="grp"><button type="button" id="btDados" aria-pressed="' + dadosTeste + '">Dados de exemplo</button><button type="button" id="btVenc" aria-pressed="' + vencTeste + '">Testar vencedor</button>' +
+      '<button type="button" id="btFundo">Fundo: print da live</button><input type="file" id="arqFundo" accept="image/*" hidden><button type="button" id="btSemFundo">Tirar fundo</button><button type="button" id="btPadrao">Posições padrão</button></div>' +
+      '<div class="ajuda">Arraste as peças e puxe a bolinha laranja para mudar o tamanho. Setas movem a peça selecionada (Shift = 10 px), + e − mudam o tamanho. Tudo salva sozinho. Os testes de tela e de vencedor aparecem só aqui.</div>';
+    b.querySelectorAll('[data-troca]').forEach(function(a){ a.onclick = function(){ setTimeout(function(){ location.reload(); }, 10); }; });
+    b.querySelectorAll('[data-on]').forEach(function(c){ c.onchange = function(){ var k = c.dataset.on; cena[k].on = c.checked; posicionar(k, cena[k]); salvarPos(k).then(okSalvo); }; });
+    b.querySelectorAll('[data-tt]').forEach(function(t){ t.onclick = function(){ telaTeste = t.dataset.tt; barraEditor(); reaplicar(); }; });
+    document.getElementById('btDados').onclick = function(){ dadosTeste = !dadosTeste; barraEditor(); reaplicar(); };
+    document.getElementById('btVenc').onclick = function(){ vencTeste = !vencTeste; barraEditor(); reaplicar(); };
+    var arq = document.getElementById('arqFundo');
+    document.getElementById('btFundo').onclick = function(){ arq.click(); };
+    arq.onchange = function(){ var f = arq.files[0]; if (!f) return; var r = new FileReader(); r.onload = function(){
+      var img = new Image(); img.onload = function(){ var c = document.createElement('canvas'), k = Math.min(1, 1600 / Math.max(img.width, img.height)); c.width = img.width * k; c.height = img.height * k; c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+        try { localStorage.setItem(FUNDO_KEY, c.toDataURL('image/jpeg', .82)); } catch (e) { palco.style.backgroundImage = 'url("' + r.result + '")'; palco.classList.add('fundo'); return; } aplicarFundo(); };
+      img.src = r.result; }; r.readAsDataURL(f); };
+    document.getElementById('btSemFundo').onclick = function(){ try { localStorage.removeItem(FUNDO_KEY); } catch (e) {} aplicarFundo(); };
     document.getElementById('btPadrao').onclick = function(){ if (!confirm('Voltar todas as peças desta cena para a posição padrão?')) return; var patch = { cenas: {} }; patch.cenas[palcoNome] = OF.PADRAO.cenas[palcoNome]; api.salvar(patch).then(okSalvo); };
-    document.getElementById('btOutro').onclick = function(){ setTimeout(function(){ location.reload(); }, 10); };
+    escala();
   }
+  document.addEventListener('keydown', function(ev){
+    if (modo !== 'editar' || !selecionada || /INPUT|TEXTAREA/.test(document.activeElement.tagName)) return;
+    var c = cena[selecionada], d = ev.shiftKey ? 10 : 1, ok = true;
+    if (ev.key === 'ArrowLeft') c.x -= d; else if (ev.key === 'ArrowRight') c.x += d; else if (ev.key === 'ArrowUp') c.y -= d; else if (ev.key === 'ArrowDown') c.y += d;
+    else if (ev.key === '+' || ev.key === '=') c.s = Math.min(3, +((c.s || 1) + .02).toFixed(3)); else if (ev.key === '-') c.s = Math.max(.3, +((c.s || 1) - .02).toFixed(3)); else ok = false;
+    if (!ok) return; ev.preventDefault(); posicionar(selecionada, c); clearTimeout(c._t); c._t = setTimeout(function(){ delete c._t; salvarPos(selecionada).then(okSalvo); }, 400);
+  });
   function barraExemplo(){
     var b = document.getElementById('barra'); b.hidden = false; vp.style.top = '64px';
     b.innerHTML = '<a href="oficina.html">← Voltar</a><b>EXEMPLO · ' + esc((P[pecaSo] || {}).nome || 'CENA') + '</b>';
   }
 
   montarPecas();
-  if (modo === 'editar') barraEditor(); else if (exemplo) barraExemplo();
+  if (modo === 'editar') { barraEditor(); aplicarFundo(); } else if (exemplo && modo === 'peca') barraExemplo();
   escala();
-  api.carregar().then(aplicar);
+  api.carregar().then(function(d){ aplicar(d); if (modo === 'editar') barraEditor(); });
   api.ouvir(aplicar);
-  window.addEventListener('hashchange', function(){ location.reload(); });
+  window.addEventListener('hashchange', function(){ var n = decodeURIComponent(location.hash.slice(1)); var tp = n.split('-'); if (modo === 'tela' && tp[0] === 'tela' && tp[1] !== 'jogo' && (tp[2] === 'horizontal' ? 'horizontal' : 'vertical') === palcoNome) { telaFixa = tp[1]; montarTela(telaFixa, ultimoD && ultimoD.estado.comecandoHora); return; } location.reload(); });
 })();
 </script>
 </body>
