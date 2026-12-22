@@ -82,6 +82,7 @@ html{scrollbar-color:#EE8A2A #0B1712}::-webkit-scrollbar{width:10px;height:10px}
 
 <section id="topo" style="position: relative; max-width: 1240px; margin: 0 auto; padding: 40px 24px 96px; display: flex; flex-wrap: wrap-reverse; align-items: center; gap: 48px">
   <div style="flex: 1.15 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 22px; position: relative; z-index: 1">
+    <div data-show="semLive" style="display: none"><span style="align-self: flex-start; display: inline-flex; flex-wrap: wrap; align-items: center; gap: 10px; background: rgba(183,55,43,.14); border: 1px solid rgba(183,55,43,.8); color: #FFD9CF; font-weight: 900; font-size: 14px; letter-spacing: 2px; padding: 10px 18px; border-radius: 999px"><span style="width: 10px; height: 10px; border-radius: 50%; background: #B7372B"></span>HOJE NÃO TEM LIVE<span data-recado style="letter-spacing: .3px; font-weight: 800; color: #F5EBDD; opacity: .85"></span></span></div>
     <div data-show="aoVivo" style="display: contents">
       <a href="#onde" style="align-self: flex-start; display: inline-flex; align-items: center; gap: 10px; background: rgba(183,55,43,.18); border: 1px solid #B7372B; color: #FFD9CF; text-decoration: none; font-weight: 900; font-size: 14px; letter-spacing: 2px; padding: 10px 18px; border-radius: 999px">
         <span class="pulso" style="width: 10px; height: 10px; border-radius: 50%; background: #FF5A44"></span>AO VIVO AGORA
@@ -185,6 +186,7 @@ html{scrollbar-color:#EE8A2A #0B1712}::-webkit-scrollbar{width:10px;height:10px}
       <span style="position: relative; font-weight: 900; font-size: clamp(16px, 1.6cqi, 19px); letter-spacing: 3px; color: #C9C0AA">ATÉ A MEIA-NOITE · FIM DE SEMANA VAI ALÉM</span>
     </div>
     <div class="rv" style="flex: 1 1 380px; min-width: 0; border-radius: 28px; background: #EE8A2A; color: #1B120A; padding: clamp(28px, 4cqi, 44px); display: flex; flex-direction: column; justify-content: space-between; gap: 28px">
+      <div data-show="semLive" style="display: none"><div style="display: flex; flex-direction: column; gap: 14px"><span style="display: inline-flex; align-items: center; gap: 10px; font-weight: 900; letter-spacing: 3px; font-size: 14px"><span style="width: 12px; height: 12px; border-radius: 50%; background: #B7372B"></span>AVISO DO RAPHA</span><span style="font-family: Anton, sans-serif; font-size: clamp(48px, 6cqi, 76px); line-height: .95">HOJE NÃO TEM LIVE</span><span data-recado-card style="font-weight: 800; font-size: 17px; line-height: 1.45">Teve um imprevisto. Amanhã às 21h a gente volta!</span></div></div>
       <div data-show="contando" style="display: contents">
         <div style="display: flex; flex-direction: column; gap: 18px">
           <span style="font-weight: 900; letter-spacing: 3px; font-size: 14px">PRÓXIMA LIVE EM</span>
@@ -388,9 +390,11 @@ html{scrollbar-color:#EE8A2A #0B1712}::-webkit-scrollbar{width:10px;height:10px}
   var diaPintado = -1;
   function tick(){
     var agora = new Date();
-    var noAr = agora.getUTCHours() < 3; // 21h–0h em Brasília (UTC-3)
-    show('aoVivo', noAr); show('foraDoAr', !noAr);
-    show('contando', !noAr); show('noAr', noAr);
+    var semLive = !!(window.__aviso && window.__aviso.semLive && window.__aviso.semLive === new Date(agora.getTime() - 3*3600*1000).toISOString().slice(0, 10));
+    var noAr = !semLive && agora.getUTCHours() < 3; // 21h–0h em Brasília (UTC-3)
+    show('semLive', semLive);
+    show('aoVivo', noAr); show('foraDoAr', !noAr && !semLive);
+    show('contando', !noAr && !semLive); show('noAr', noAr);
     var alvo = Date.UTC(agora.getUTCFullYear(), agora.getUTCMonth(), agora.getUTCDate() + 1);
     var falta = Math.max(0, Math.floor((alvo - agora.getTime()) / 1000));
     var v = { hh: dd(Math.floor(falta/3600)), mm: dd(Math.floor(falta/60)%60), ss: dd(falta%60) };
@@ -408,6 +412,30 @@ html{scrollbar-color:#EE8A2A #0B1712}::-webkit-scrollbar{width:10px;height:10px}
     }
   }
   tick(); setInterval(tick, 1000);
+
+  // aviso da Oficina: "hoje não tem live" (lido do Neon sem login, a cada 3 min)
+  (function(){
+    var client = null;
+    function aplicar(site){
+      site = site || {}; window.__aviso = site;
+      var r = (site.recado || '').trim();
+      document.querySelectorAll('[data-recado]').forEach(function(el){ el.textContent = r ? '· ' + r : ''; });
+      document.querySelectorAll('[data-recado-card]').forEach(function(el){ el.textContent = r || 'Teve um imprevisto. Amanhã às 21h a gente volta!'; });
+      tick();
+    }
+    function ler(){
+      if (!client) return;
+      client.from('oficina').select('site:dados->site').eq('id', 1).maybeSingle().then(function(r){ if (!r.error && r.data) aplicar(r.data.site); }).catch(function(){});
+    }
+    function iniciar(){
+      import('https://esm.sh/@neon/neon-js@0.10.2/supabase').then(function(m){
+        client = m.createClient({ auth: { url: 'https://ep-jolly-snow-b6l9dtb2.neonauth.c-2.sa-east-1.aws.neon.tech/neondb/auth', allowAnonymous: true }, dataApi: { url: 'https://ep-jolly-snow-b6l9dtb2.apirest.c-2.sa-east-1.aws.neon.tech/neondb/rest/v1' } });
+        ler(); setInterval(ler, 180000);
+        document.addEventListener('visibilitychange', function(){ if (!document.hidden) ler(); });
+      }).catch(function(){});
+    }
+    if (document.readyState === 'complete') iniciar(); else window.addEventListener('load', iniciar);
+  })();
 
   // menu do celular
   var btn = document.querySelector('[data-menu-btn]');

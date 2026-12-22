@@ -32,6 +32,7 @@ window.OF = (function () {
       meta: { texto: 'PRESENTE PRA PATROA', atual: 0, alvo: 50, prefixo: 'R$' },
       canal: { itens: ['@professormadeiras', 'youtube.com/@raphamadeiras', 'twitch.tv/professormadeiras', 'discord: Madeireiros'] }
     },
+    site: { semLive: '', recado: '' },   // semLive = data (AAAA-MM-DD, horário de Brasília) em que não tem live
     v: 0
   };
 

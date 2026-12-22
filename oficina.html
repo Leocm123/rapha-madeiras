@@ -40,8 +40,8 @@ main{max-width:1240px;margin:0 auto;padding:24px 20px 96px;display:grid;grid-tem
 .lateral{display:flex;flex-direction:column;gap:20px}
 .lateral > .card:last-child{flex:1}
 @media (min-width:980px){
-  main{grid-template-columns:minmax(0,7fr) minmax(0,5fr);grid-template-areas:"tela tela" "placar lateral" "cenas links"}
-  #cTela{grid-area:tela}#cPlacar{grid-area:placar}.lateral{grid-area:lateral}#cCenas{grid-area:cenas}#cLinks{grid-area:links}
+  main{grid-template-columns:minmax(0,7fr) minmax(0,5fr);grid-template-areas:"site site" "tela tela" "placar lateral" "cenas links"}
+  #cSite{grid-area:site}#cTela{grid-area:tela}#cPlacar{grid-area:placar}.lateral{grid-area:lateral}#cCenas{grid-area:cenas}#cLinks{grid-area:links}
 }
 .card{background:rgba(255,255,255,.03);border:1px solid var(--linha);border-radius:28px;padding:24px;display:flex;flex-direction:column;gap:16px}
 .rot{font:900 13px Nunito;letter-spacing:3px;color:var(--lar)}
@@ -60,6 +60,17 @@ button.pri{background:var(--lar);color:var(--esc);border-color:var(--lar)}
 button.pri:hover{box-shadow:0 10px 26px rgba(238,138,42,.3)}
 button.perigo{color:#ffb4a8}
 /* telas */
+.siteRow{display:flex;flex-wrap:wrap;gap:20px 28px;align-items:center}
+.siteRow > .txt{flex:1 1 300px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.siteRow > .ctl{flex:1.4 1 420px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.siteBts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.siteBts button{border-radius:20px;min-height:84px;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:8px;text-align:left;padding:14px 16px}
+.siteBts button b{font:400 clamp(19px,2.2vw,24px)/1 Anton;letter-spacing:.5px}
+.siteBts button small{font:800 12px Nunito;color:var(--mute);letter-spacing:.5px}
+.siteBts button[data-sem=""][aria-pressed="true"]{background:var(--lar);color:var(--esc);border-color:var(--lar)}
+.siteBts button[data-sem="1"][aria-pressed="true"]{background:#B7372B;color:#FFF1D6;border-color:#B7372B}
+.siteBts button[aria-pressed="true"] small{color:inherit;opacity:.8}
+#cSite.off{border-color:rgba(183,55,43,.7);background:rgba(183,55,43,.08)}
 .telas{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px}
 .telas button{border-radius:20px;min-height:96px;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:10px;text-align:left;padding:16px}
 .telas button b{font:400 clamp(19px,2.2vw,24px)/1 Anton;letter-spacing:.5px}
@@ -148,6 +159,23 @@ button.perigo{color:#ffb4a8}
 </div>
 
 <main id="app" hidden>
+  <section class="card" id="cSite" aria-labelledby="hSite">
+    <div class="siteRow">
+      <div class="txt">
+        <span class="rot">00 — SITE</span>
+        <h2 id="hSite">LIVE <span class="contorno">HOJE</span></h2>
+        <p class="dica">Imprevisto? Marque "Hoje não tem live" e o site para de dizer que você está no ar. Amanhã ele volta ao normal sozinho.</p>
+      </div>
+      <div class="ctl">
+        <div class="siteBts" id="segSite">
+          <button type="button" data-sem=""><b>TEM LIVE</b><small>Site normal: 21h, contagem e "ao vivo"</small></button>
+          <button type="button" data-sem="1"><b>HOJE NÃO TEM LIVE</b><small>Aviso no site até a meia-noite</small></button>
+        </div>
+        <label>Recado no site (opcional)<input type="text" id="sRecado" maxlength="80" placeholder="Ex.: Deu ruim na internet, amanhã tem!"></label>
+      </div>
+    </div>
+  </section>
+
   <section class="card" id="cTela" aria-labelledby="hTela">
     <span class="rot">01 — TELA</span>
     <h2 id="hTela">TELA DA <span class="contorno">LIVE</span></h2>
@@ -252,6 +280,9 @@ button.perigo{color:#ffb4a8}
 
   function render(){
     if (!D) return; var e = D.estado;
+    var st = D.site || {}, semHoje = st.semLive === hojeBR();
+    document.querySelectorAll('#segSite button').forEach(function(b){ b.setAttribute('aria-pressed', String((b.dataset.sem === '1') === semHoje)); });
+    $('cSite').classList.toggle('off', semHoje); setVal('sRecado', st.recado || '');
     document.querySelectorAll('#segTela button').forEach(function(b){ b.setAttribute('aria-pressed', String((b.dataset.tela || '') === (e.tela || ''))); });
     setVal('hora', e.comecandoHora);
     if (!document.querySelector('#segTela button:hover')) mostrarPrevia(e.tela);
@@ -290,6 +321,10 @@ button.perigo{color:#ffb4a8}
   });
   document.querySelectorAll('[data-ori]').forEach(function(b){ b.onclick = function(){ ori = b.dataset.ori; document.querySelectorAll('[data-ori]').forEach(function(x){ x.setAttribute('aria-pressed', String(x === b)); }); prevQ = null; mostrarPrevia(telaAtiva()); }; });
 
+  // status do site
+  function hojeBR(){ return new Date(Date.now() - 3*3600*1000).toISOString().slice(0, 10); }
+  $('segSite').addEventListener('click', function(ev){ var b = ev.target.closest('button'); if (!b) return; salvar({ site: { semLive: b.dataset.sem === '1' ? hojeBR() : '' } }).then(function(){ toast(b.dataset.sem === '1' ? 'Site avisando: hoje não tem live' : 'Site normal de novo'); }); });
+  $('sRecado').addEventListener('input', function(){ var v = this.value.trim(); depois('sRecado', function(){ salvar({ site: { recado: v } }); }); });
   // tela
   $('segTela').addEventListener('click', function(ev){ var b = ev.target.closest('button'); if (b) salvar({ estado: { tela: b.dataset.tela || '' } }); });
   $('hora').addEventListener('change', function(){ salvar({ estado: { comecandoHora: this.value || '21:00' } }); });
